@@ -502,3 +502,33 @@ async def read_items(
 
 
 
+!/ Тело запроса - Вложенные модели !/
+
+Использование подмодели как типа:
+//
+class Image(BaseModel): # СОЗДАЁМ МОДЕЛЬ PYDANTIC
+    url: str
+    name: str
+
+
+class Item(BaseModel):
+    name: str
+    description: str | None = None
+    price: float
+    tax: float | None = None
+    tags: set[str] = set()
+    image: Image | None = None # УКАЗЫВАЕМ IMAGE
+//
+
+Вывод:
+{
+    "name": "Foo",
+    "description": "The pretender",
+    "price": 42.0,
+    "tax": 3.2,
+    "tags": ["rock", "metal", "bar"],
+    "image": {
+        "url": "http://example.com/baz.jpg",
+        "name": "The Foo live"
+    }
+}
