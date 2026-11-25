@@ -532,3 +532,19 @@ class Item(BaseModel):
         "name": "The Foo live"
     }
 }
+
+
+
+У нас в модели Image есть поле url. Мы можем объявить его как тип HttpUrl из Pydantic вместо str:
+//
+from pydantic import BaseModel, HttpUrl
+
+class Image(BaseModel):
+    url: HttpUrl
+    name: str
+//
+
+
+
+Строка будет проверена на соответствие допустимому URL-адресу и задокументирована в JSON Shema / OpenAPI как таковая
+
