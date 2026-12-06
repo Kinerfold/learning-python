@@ -584,3 +584,29 @@ show_user(**user_data)
 //
 
 Питон сравнивает названия в функции и словаре.
+
+
+
+
+model_dump - это метод Pydantic, который преобразует объект Pydantic-модели в словарь
+
+//
+class User(BaseModel):
+    username: str
+    age: int
+
+user = User(username="Alex", age=20)
+
+user_data = user.model_dump()
+
+print(user_data)
+//
+
+Результат:
+{
+    'username': 'Alex',
+    'age': 20
+}
+
+
+user - объект Pydantic-модели
