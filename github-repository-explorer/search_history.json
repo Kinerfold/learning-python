@@ -1,1 +1,50 @@
-[]
+[
+    {
+        "query": "python",
+        "searched_at": "2026-11-03 22:28:05"
+    },
+    {
+        "query": "telegram",
+        "searched_at": "2026-11-03 22:28:16"
+    },
+    {
+        "query": "telegram",
+        "searched_at": "2026-11-04 20:24:15"
+    },
+    {
+        "query": "telegram",
+        "searched_at": "2026-11-04 20:30:27"
+    },
+    {
+        "query": "telegram",
+        "searched_at": "2026-11-04 20:31:20"
+    },
+    {
+        "query": "telegram",
+        "searched_at": "2026-11-04 20:32:58"
+    },
+    {
+        "query": "telegram",
+        "searched_at": "2026-11-04 20:33:14"
+    },
+    {
+        "query": "telegram",
+        "searched_at": "2026-11-04 20:48:49"
+    },
+    {
+        "query": "api",
+        "searched_at": "2026-11-04 20:57:16"
+    },
+    {
+        "query": "github",
+        "searched_at": "2026-11-04 20:58:06"
+    },
+    {
+        "query": "Cisco Packet Tracer",
+        "searched_at": "2026-11-13 21:59:34"
+    },
+    {
+        "query": "Cisco Packet Tracer",
+        "searched_at": "2026-11-13 22:01:39"
+    }
+]

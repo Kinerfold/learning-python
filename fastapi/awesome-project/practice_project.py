@@ -68,7 +68,7 @@ def all_tasks(skip: Annotated[int, Query(ge=0)] = 0,
     return tasks[skip: skip + limit]
 
 
-@app.post('/tasks/', response_model=TaskResponse) # задаём в декораторе TaskResponse, чтобы ответить клиенту о сделанных данных
+@app.post('/tasks/', response_model=TaskResponse) # response_model описывает структуру данных и как мы их будем выводить пользователю
 def create_task(task: TaskCreate): # TaskCreate предназначен для создания задачи
     if not tasks:
         return {'error': 'Список tasks пуст!'}
@@ -125,8 +125,7 @@ def update_task(task_id: Annotated[int, Path()],
 
 @app.patch('/tasks/{task_id}/priority/')
 def priority_change(task_id: Annotated[int, Path()],
-                    priority: Annotated[int, Body()],
-                    comment: Annotated[str | None, Query()] = None):
+                    priority: Annotated[int, Body()]):
     
     for j in tasks:
         if j['id'] == task_id:
