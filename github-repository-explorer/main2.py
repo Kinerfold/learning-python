@@ -1,10 +1,11 @@
-from fastapi import FastAPI, Response, Header, Query, Path, Body, Cookie
-from fastapi.responses import JSONResponse, RedirectResponse
-from pydantic import BaseModel, Field, EmailStr, HttpUrl
-from typing import Annotated, Any
-from datetime import datetime
-import requests
 import json
+from datetime import datetime
+from typing import Annotated, Any
+
+import requests
+from fastapi import Body, Cookie, FastAPI, Header, Path, Query, Response
+from fastapi.responses import JSONResponse, RedirectResponse
+from pydantic import BaseModel, HttpUrl
 
 url = 'https://api.github.com/search/repositories'
 
@@ -46,10 +47,10 @@ def save_search_history(query): # СОХРАНЯЕТ ИСТОРИЮ запрос
     except json.JSONDecodeError:
         history = []
 
-    len_history = len(history) + 1
+    new_id = len(history) + 1
 
     history.append({
-        'id': len_history,
+        'id': new_id,
         'query': query,
         'searched_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     })
@@ -106,21 +107,25 @@ def delete_search_history(
 
         if num:
             deleted = history.pop(num - 1)
+            # выделяем порядковый номер элемента (start-1)
+            # и присваиваем по нему id после того, как удалили элемент
+            for index, item in enumerate(history, start=1):
+                item['id'] = index
 
             with open('search_history.json', 'w', encoding='utf-8') as file:
                 json.dump(history, file, ensure_ascii=False, indent=4)
 
             return {'message': f'Запрос {deleted['query']} удалён!'}
-        else:
-            return {'ERROR': 'Такого запроса нету!'}
 
-        if all == 'all':
+        elif all == 'all':
             history = [] # т.к. удаляем всю историю, создаём новую переменну и сохраняем данные через json.dump(history)
 
             with open('search_history.json', 'w', encoding='utf-8') as file:
                 json.dump(history, file, ensure_ascii=False, indent=4)
 
             return {'message': 'История поиска очищена!'}
+        else:
+            return {'ERROR': 'Такого запроса нету!'}
 
     except ValueError:
         return {'ERROR': 'Нужно ввести целое число!'}
