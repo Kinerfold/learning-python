@@ -107,8 +107,10 @@ def delete_search_history(
 
         if num:
             deleted = history.pop(num - 1)
-            # выделяем порядковый номер элемента (start-1)
+            # выделяем порядковый номер элемента
             # и присваиваем по нему id после того, как удалили элемент
+            # пример: item['id'] = 2
+            # если item['id'] будет 3, то мы присваиваем 2 и так с каждым словарём
             for index, item in enumerate(history, start=1):
                 item['id'] = index
 
